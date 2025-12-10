@@ -9,7 +9,13 @@ I chose the **Decorator Pattern** for the pricing logic as it allows for horizon
 - **Open/Closed Principle**: We can add new rules (e.g., "Black Friday Bonus") by creating a new `BlackFridayDecorator` class without touching the existing base service code.
 - **Dynamic Composition**: The controller can decide which decorators to apply at runtime (or via DI configuration), offering total flexibility.
 
-### 2. Testing (TDD)
+### 2. Vue 3 Composition API (Frontend)
+I opted for **`<script setup>`** and the Composition API over the Options API because:
+- **Better Type Inference**: Native Support for TypeScript.
+- **Cleaner Code**: Less boilerplate (no `this`, `methods` object, etc.).
+- **Reusable**: Fetch logic could be easily extracted into a `useValuation()` *composable* if the application grows.
+
+### 3. Testing (TDD)
 The backend development followed a **TDD (Test Driven Development)** cycle:
 1. Write a failing test.
 2. Implement the minimum logic to pass the test.
@@ -36,6 +42,9 @@ src/
             ├── BrandBonusDecorator.php
             ├── ConditionMultiplierDecorator.php
             └── HighSeasonDecorator.php
+
+assets/js/components/
+└── ValuationEstimator.vue           # Vue 3 Component
 ```
 
 ---
@@ -45,11 +54,14 @@ src/
 Although this is a simulation environment, the tests are prepared for PHPUnit.
 
 ```bash
-# Run all tests
+# Run all backend tests
 ./bin/phpunit
 
 # Run business logic tests (Unit)
 ./bin/phpunit tests/Service/Valuation
+
+# Run frontend tests
+npm test
 ```
 
 ### Usage Example (cURL)
