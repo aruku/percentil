@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Controller;
+
+use App\Dto\ValuationRequest;
+use App\Service\Valuation\Decorator\BrandBonusDecorator;
+use App\Service\Valuation\Decorator\ConditionMultiplierDecorator;
+use App\Service\Valuation\Decorator\HighSeasonDecorator;
+use App\Service\Valuation\BaseValuationService;
+use Psr\Clock\ClockInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
+use Symfony\Component\Routing\Attribute\Route;
+
+class ValuationController extends AbstractController
+{
+    #[Route('/api/v1/valuation/estimate', methods: ['POST'])]
+    public function estimate(
+        #[MapRequestPayload] ValuationRequest $valuationRequest,
+        ClockInterface $clock
+    ): JsonResponse {
+        $service = new BaseValuationService();
+
+        $service = new BrandBonusDecorator($service);
+
+        $service = new ConditionMultiplierDecorator($service);
+
+        $service = new HighSeasonDecorator($service, $clock);
+
+        $price = $service->estimate($valuationRequest);
+
+        return $this->json([
+            'status' => 'success',
+            'data' => [
+                'estimated_price_min' => round($price * 0.9, 2),
+                'estimated_price_max' => round($price * 1.1, 2),
+                'currency' => 'EUR'
+            ]
+        ]);
+    }
+}

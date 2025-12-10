@@ -1,0 +1,69 @@
+# Technical Test - Value Estimator (Percentil)
+
+This repository contains the solution for the Senior Developer technical test.
+
+## 🏗 Architecture and Technical Decisions
+
+### 1. Decorator Pattern (Backend)
+I chose the **Decorator Pattern** for the pricing logic as it allows for horizontal scalability of business rules.
+- **Open/Closed Principle**: We can add new rules (e.g., "Black Friday Bonus") by creating a new `BlackFridayDecorator` class without touching the existing base service code.
+- **Dynamic Composition**: The controller can decide which decorators to apply at runtime (or via DI configuration), offering total flexibility.
+
+### 2. Testing (TDD)
+The backend development followed a **TDD (Test Driven Development)** cycle:
+1. Write a failing test.
+2. Implement the minimum logic to pass the test.
+3. Refactor.
+
+This guarantees that each business rule (Brand Bonus, Condition Multiplier, High Season) is isolated and verified.
+
+---
+
+## 🛠 Project Structure
+
+```
+src/
+├── Controller/
+│   └── ValuationController.php      # API Endpoint
+├── Dto/
+│   └── ValuationRequest.php         # Data Transfer Object (PHP 8.2 Readonly)
+└── Service/
+    └── Valuation/
+        ├── ValuationServiceInterface.php
+        ├── BaseValuationService.php # Base Price
+        └── Decorator/               # Business Rules
+            ├── AbstractValuationDecorator.php
+            ├── BrandBonusDecorator.php
+            ├── ConditionMultiplierDecorator.php
+            └── HighSeasonDecorator.php
+```
+
+---
+
+## 🚀 How to Run Tests
+
+Although this is a simulation environment, the tests are prepared for PHPUnit.
+
+```bash
+# Run all tests
+./bin/phpunit
+
+# Run business logic tests (Unit)
+./bin/phpunit tests/Service/Valuation
+```
+
+### Usage Example (cURL)
+
+Once deployed:
+
+```bash
+curl -X POST https://api.percentil.com/api/v1/valuation/estimate \
+  -H "Content-Type: application/json" \
+  -d '{"brand": "Zara", "category": "dresses", "condition": "new"}'
+```
+
+---
+
+## 📝 Implementation Notes
+- **HighSeasonDecorator**: Uses `Psr\Clock\ClockInterface` to test time deterministically, avoiding issues with tests failing depending on the execution date.
+- **Validation**: In a real environment, I would add `symfony/validator` to the `ValuationRequest` DTO.
