@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref, reactive, computed } from 'vue';
 
-// Types
 type Condition = 'new' | 'good' | 'fair';
 
 interface ValidationResult {
@@ -21,7 +20,6 @@ const result = ref<ValidationResult | null>(null);
 const isLoading = ref(false);
 const error = ref<string | null>(null);
 
-// Constants
 const conditions = [
   { value: 'new', label: 'New with tags' },
   { value: 'good', label: 'Good condition' },
@@ -35,7 +33,6 @@ const categories = [
   { value: 'pants', label: 'Pants' },
 ];
 
-// Actions
 const submitEstimation = async () => {
     isLoading.value = true;
     error.value = null;
@@ -59,7 +56,7 @@ const submitEstimation = async () => {
         if (data.status === 'success') {
             result.value = data.data;
         } else {
-             throw new Error('Invalid server response');
+            throw new Error('Invalid server response');
         }
     } catch (e) {
         error.value = e instanceof Error ? e.message : 'Unknown error';
@@ -75,7 +72,6 @@ const submitEstimation = async () => {
       <h2 class="valuation-estimator__title">Estimate your item value</h2>
       
       <form @submit.prevent="submitEstimation" class="valuation-form">
-        <!-- Brand Input -->
         <div class="form-group">
           <label for="brand">Brand</label>
           <input 
@@ -88,7 +84,6 @@ const submitEstimation = async () => {
           />
         </div>
 
-        <!-- Category Select -->
         <div class="form-group">
           <label for="category">Category</label>
           <select id="category" v-model="form.category" class="form-select">
@@ -98,7 +93,6 @@ const submitEstimation = async () => {
           </select>
         </div>
 
-        <!-- Condition Select -->
         <div class="form-group">
             <label>Item Condition</label>
             <div class="condition-options">
@@ -120,7 +114,6 @@ const submitEstimation = async () => {
         </button>
       </form>
 
-      <!-- Results Display -->
       <div v-if="result" class="result-box">
           <h3>Estimated Value</h3>
           <p class="price-range">
@@ -130,7 +123,6 @@ const submitEstimation = async () => {
           <p class="result-note">Final price subject to manual review.</p>
       </div>
 
-      <!-- Error Display -->
       <div v-if="error" class="error-box">
           {{ error }}
       </div>
@@ -139,7 +131,6 @@ const submitEstimation = async () => {
 </template>
 
 <style lang="scss" scoped>
-// BEM Methodology
 .valuation-estimator {
   display: flex;
   justify-content: center;

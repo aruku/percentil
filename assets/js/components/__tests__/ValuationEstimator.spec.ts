@@ -46,10 +46,8 @@ describe('ValuationEstimator.vue', () => {
 
         const wrapper = mount(ValuationEstimator)
 
-        // Fill form
         await wrapper.find('#brand').setValue('Zara')
 
-        // Submit
         await wrapper.find('form').trigger('submit')
 
         // Check loading state (might be too fast to catch, but we can check calls)

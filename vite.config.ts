@@ -1,11 +1,16 @@
 /// <reference types="vitest" />
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import path from 'node:path'
 
 // https://vitejs.dev/config/
 export default defineConfig({
     plugins: [vue()],
-    root: './assets',
+    resolve: {
+        alias: {
+            // Alias for easier imports if needed, though strict pathing is safer
+        }
+    },
     server: {
         proxy: {
             '/api': {
@@ -16,17 +21,10 @@ export default defineConfig({
         }
     },
     build: {
-        outDir: '../public/build',
-        emptyOutDir: true,
-        assetsDir: '',
-        rollupOptions: {
-            input: {
-                app: './js/main.ts'
-            }
-        }
+        // Output directory is standard dist/ for SSR default logic
     },
     test: {
         environment: 'jsdom',
-        root: './assets'
+        root: './assets' // Keep tests looking at assets for now
     }
 })
