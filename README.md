@@ -49,7 +49,29 @@ assets/js/components/
 
 ---
 
-## 🚀 How to Run Tests
+---
+
+## 🏃♂️ How to Run the Project
+
+You need **two terminal windows** (or tabs) to run the full stack:
+
+### 1. Start the Backend API (Symfony)
+```bash
+composer install # Only for the first time
+php -S 127.0.0.1:8000 -t public
+```
+
+### 2. Start the Frontend Server (Node.js SSR)
+```bash
+npm ci # Only for the first time
+npm run dev
+```
+
+Then open your browser at **[http://localhost:5173](http://localhost:5173)**.
+
+---
+
+## 🧪 How to Run Tests
 
 Although this is a simulation environment, the tests are prepared for PHPUnit.
 
