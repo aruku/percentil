@@ -4,10 +4,10 @@ namespace App\Controller;
 
 use App\Dto\ValuationRequest;
 use App\Entity\ValuationLog;
+use App\Service\Valuation\BaseValuationService;
 use App\Service\Valuation\Decorator\BrandBonusDecorator;
 use App\Service\Valuation\Decorator\ConditionMultiplierDecorator;
 use App\Service\Valuation\Decorator\HighSeasonDecorator;
-use App\Service\Valuation\BaseValuationService;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -23,7 +23,7 @@ class ValuationController extends AbstractController
         #[MapRequestPayload] ValuationRequest $valuationRequest,
         ClockInterface $clock,
         EntityManagerInterface $entityManager,
-        #[Autowire('%app.enable_valuation_logging%')] bool $enableLogging
+        #[Autowire('%app.enable_valuation_logging%')] bool $enableLogging,
     ): JsonResponse {
         $service = new BaseValuationService();
 
@@ -51,8 +51,8 @@ class ValuationController extends AbstractController
             'data' => [
                 'estimated_price_min' => round($price * 0.9, 2),
                 'estimated_price_max' => round($price * 1.1, 2),
-                'currency' => 'EUR'
-            ]
+                'currency' => 'EUR',
+            ],
         ]);
     }
 }

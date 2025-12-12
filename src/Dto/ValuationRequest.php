@@ -8,5 +8,6 @@ readonly class ValuationRequest
         public string $brand,
         public string $category,
         public Condition $condition,
-    ) {}
+    ) {
+    }
 }

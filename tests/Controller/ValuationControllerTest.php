@@ -23,7 +23,7 @@ class ValuationControllerTest extends WebTestCase
             json_encode([
                 'brand' => 'Zara',
                 'category' => 'dresses',
-                'condition' => 'new'
+                'condition' => 'new',
             ])
         );
 

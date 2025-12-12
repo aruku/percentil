@@ -14,10 +14,10 @@ class ConditionMultiplierDecorator extends AbstractValuationDecorator
     {
         $price = $this->innerService->estimate($request);
 
-        if ($request->condition === Condition::New) {
+        if (Condition::New === $request->condition) {
             $price *= self::NEW_CONDITION_MULTIPLIER;
         }
-        if ($request->condition === Condition::Fair) {
+        if (Condition::Fair === $request->condition) {
             $price *= self::FAIR_CONDITION_MULTIPLIER;
         }
 

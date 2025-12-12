@@ -19,7 +19,7 @@ class HighSeasonDecorator extends AbstractValuationDecorator
 
     public function __construct(
         ValuationServiceInterface $innerService,
-        private ClockInterface $clock
+        private ClockInterface $clock,
     ) {
         parent::__construct($innerService);
     }
