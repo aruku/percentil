@@ -59,7 +59,7 @@ async function createServer(
                 template = await vite.transformIndexHtml(url, template)
                 render = (await vite.ssrLoadModule('/assets/js/entry-server.ts')).render
             } else {
-                template = indexProd
+                template = fs.readFileSync(resolve('dist/client/index.html'), 'utf-8')
                 render = (await import('./dist/server/entry-server.js')).render
             }
 
