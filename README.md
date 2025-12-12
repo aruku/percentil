@@ -71,6 +71,10 @@ To maintain the code standards, you can run the following commands:
 ```bash
 # Frontend Linting (ESLint + Prettier)
 npm run lint
+
+# Backend Coding Standards (PHP-CS-Fixer)
+# Note: Using IGNORE_ENV because the local PHP version (8.5) is newer than the tool's strict requirement.
+PHP_CS_FIXER_IGNORE_ENV=1 vendor/bin/php-cs-fixer fix
 ```
 
 ### Usage Example (cURL)
