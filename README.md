@@ -64,6 +64,15 @@ Although this is a simulation environment, the tests are prepared for PHPUnit.
 npm test
 ```
 
+## 🧹 Code Quality
+
+To maintain the code standards, you can run the following commands:
+
+```bash
+# Frontend Linting (ESLint + Prettier)
+npm run lint
+```
+
 ### Usage Example (cURL)
 
 Once deployed:
